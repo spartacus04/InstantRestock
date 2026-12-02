@@ -19,67 +19,59 @@ import me.spartacus04.instantrestock.InstantRestock
 @Suppress("PropertyName")
 data class Config(
     @ConfigField(
-        "Language",
+        "lang",
         "The language mode of the plugin",
         "default"
     )
-    @SerializedName("lang")
     var LANG: FieldLanguageMode = FieldLanguageMode.DEFAULT,
 
     @ConfigField(
-        "Max trades per villager",
+        "maxTrades",
         "The maximum amount of trades a villager can have per restock",
         "0"
     )
-    @SerializedName("maxTrades")
     var MAX_TRADES: Int = 0,
 
     @ConfigField(
-        "Villager blacklist",
+        "villagerBlacklist",
         "The list of professions that should not be restocked",
         "[]"
     )
-    @SerializedName("villagerBlacklist")
     var VILLAGER_BLACKLIST: ArrayList<String> = ArrayList(),
 
     @ConfigField(
-        "Disable price penalty",
+        "disablePricePenalty",
         "Indicates if the price penalty should be disabled",
         "true"
     )
-    @SerializedName("disablePricePenalty")
     var DISABLE_PRICE_PENALTY: Boolean = true,
 
     @ConfigField(
-        "Uninstall mode",
+        "uninstallMode",
         "Indicates if the plugin should be in uninstall mode",
         "false"
     )
-    @SerializedName("uninstallMode")
     var UNINSTALL_MODE: Boolean = false,
 
     @ConfigField(
-        "Allow travelling merchants",
+        "allowTravellingMerchants",
         "Indicates if travelling merchants are allowed",
         "true"
     )
-    @SerializedName("allowTravellingMerchants")
     var ALLOW_TRAVELLING_MERCHANTS: Boolean = true,
 
     @ConfigField(
-        "Check for updates",
+        "checkUpdate",
         "Indicates if the plugin should check for updates",
         "true"
     )
-    @SerializedName("checkUpdate")
     var CHECK_UPDATE: Boolean = true,
 
     @ConfigField(
-        "Allow metrics",
+        "allowMetrics",
         "Indicates if metrics are allowed",
         "true"
     )
-    @SerializedName("allowMetrics")
     var ALLOW_METRICS: Boolean = true
 ) : FileBind("config.json", Config::class.java, InstantRestock.INSTANCE) {
     @Suppress("unused")
