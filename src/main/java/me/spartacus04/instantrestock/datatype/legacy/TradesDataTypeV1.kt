@@ -1,12 +1,14 @@
-package me.spartacus04.instantrestock
+package me.spartacus04.instantrestock.datatype.legacy
 
+import me.spartacus04.instantrestock.datatype.KeyedPersistentDataType
 import org.bukkit.persistence.PersistentDataType
 import org.bukkit.persistence.PersistentDataAdapterContext
+import org.bukkit.plugin.java.JavaPlugin
 
 /**
  * Custom PersistentDataType implementation for converting between ByteArray and IntArray.
  */
-class TradesDataType : PersistentDataType<ByteArray, IntArray> {
+class TradesDataTypeV1(plugin: JavaPlugin) : KeyedPersistentDataType<ByteArray, IntArray>(plugin, "instant_restock") {
     /**
      * Returns the primitive type of the data.
      *
