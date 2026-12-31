@@ -7,6 +7,7 @@ import me.spartacus04.instantrestock.InstantRestock.Companion.KEY
 import me.spartacus04.instantrestock.datatype.deleteBackupTrades
 import me.spartacus04.instantrestock.datatype.getProfessionKey
 import me.spartacus04.instantrestock.datatype.hasBackupTrades
+import me.spartacus04.instantrestock.datatype.migrateKey
 import me.spartacus04.instantrestock.datatype.restoreBackupTrades
 import me.spartacus04.instantrestock.datatype.saveBackupTrades
 import me.spartacus04.instantrestock.datatype.setMaxTrades
@@ -23,6 +24,8 @@ internal class VillagerEvent(plugin: ColosseumPlugin) : ColosseumListener(plugin
         if(e.rightClicked !is AbstractVillager) return
 
         val merchant = e.rightClicked as AbstractVillager
+        
+        merchant.migrateKey()
 
         if(CONFIG.UNINSTALL_MODE) {
             merchant.restoreBackupTrades()
