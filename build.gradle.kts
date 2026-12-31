@@ -119,7 +119,7 @@ dokka {
             version = "$version - $githubTag"
         }
 
-        customStyleSheets.from(file("docsAssets/logo-styles.css"))
+        customStyleSheets.from(file("docsAssets/custom-logo.css"))
         customAssets.from(file("icon.webp"))
         footerMessage = "Infinite Villager Trades is licensed under the <a href=\"https://github.com/spartacus04/InstantRestock/blob/master/LICENSE.MD\">MIT</a> License."
     }
