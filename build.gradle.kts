@@ -82,6 +82,7 @@ tasks.register<ProGuardTask>("proguardJar") {
     dependsOn("shadowJar")
 
     injars(tasks.shadowJar.flatMap { it.archiveFile })
+    libraryjars(configurations.compileClasspath.get())
 
     configuration("proguard-rules.pro")
 
