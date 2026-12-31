@@ -2,7 +2,8 @@ package me.spartacus04.instantrestock
 
 import me.spartacus04.colosseum.ColosseumPlugin
 import me.spartacus04.colosseum.config.FileBind
-import me.spartacus04.instantrestock.commands.MainCommand
+import me.spartacus04.instantrestock.commands.ConfigCommand
+import me.spartacus04.instantrestock.commands.ReloadCommand
 import me.spartacus04.instantrestock.config.Config
 import me.spartacus04.instantrestock.config.FieldLanguageMode
 import me.spartacus04.instantrestock.listeners.PlayerJoinEvent
@@ -31,11 +32,13 @@ class InstantRestock : ColosseumPlugin() {
         }
 
         registerCommands {
-            addCommands(MainCommand::class.java)
+            registerMainCommand("instantrestock", ConfigCommand::class.java, ReloadCommand::class.java)
         }
 
-        VillagerEvent(this).register()
-        PlayerJoinEvent(this).register()
+        registerListeners(
+            VillagerEvent::class.java,
+            PlayerJoinEvent::class.java
+        )
 
         if(CONFIG.ALLOW_METRICS)
             Metrics(this, 16589)
