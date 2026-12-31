@@ -12,11 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
           java-version: 25
-          distribution: adopt
+          distribution: temurin
+          java-package: jdk+jmods
 
       - name: Cache Gradle dependencies
         uses: actions/cache@v6
@@ -47,11 +48,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
           java-version: 25
-          distribution: adopt
+          distribution: temurin
+          java-package: jdk+jmods
 
       - name: Cache Gradle dependencies
         uses: actions/cache@v6

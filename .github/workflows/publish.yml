@@ -10,11 +10,12 @@ jobs:
     steps:
         # Setup
       - uses: actions/checkout@v7
-      - name: Set up JDK 17
+      - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
           java-version: 25
-          distribution: adopt
+          distribution: temurin
+          java-package: jdk+jmods
 
       - name: Cache Gradle dependencies
         uses: actions/cache@v6
@@ -22,7 +23,7 @@ jobs:
           path: ~/.gradle/caches
           key: ${{ runner.OS }}-gradle-${{ hashFiles('**/*.gradle') }}
           restore-keys: |
-            ${{ runner.OS }}-gradle-    
+            ${{ runner.OS }}-gradle-
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -53,12 +54,6 @@ jobs:
 
         # Attach output to release
       - name: Attach artifact to release
-        id: upload-release-asset
-        uses: actions/upload-release-asset@v1.0.2
+        run: gh release upload "${VERSION}" "./build/libs/instantrestock_${VERSION}.jar" --clobber
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ./build/libs/instantrestock_${{ env.VERSION }}.jar
-          asset_name: instantrestock_${{ env.VERSION }}.jar
-          asset_content_type: application/java-archive
