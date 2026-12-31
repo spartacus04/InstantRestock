@@ -8,7 +8,6 @@ import me.spartacus04.instantrestock.config.FieldLanguageMode
 import me.spartacus04.instantrestock.listeners.PlayerJoinEvent
 import me.spartacus04.instantrestock.listeners.VillagerEvent
 import org.bstats.bukkit.Metrics
-import org.bukkit.NamespacedKey
 import org.bukkit.plugin.java.JavaPlugin
 
 @Suppress("unused")
@@ -19,8 +18,6 @@ class InstantRestock : ColosseumPlugin() {
             if (!dataFolder.exists()) dataFolder.mkdirs()
             FileBind.create(Config::class.java)
         }
-
-        KEY = NamespacedKey(this, "instant_restock")
 
         buildI18nManager {
             loadInternalLanguageDirectory("langs")
@@ -61,6 +58,5 @@ class InstantRestock : ColosseumPlugin() {
     companion object {
         lateinit var INSTANCE: InstantRestock
         lateinit var CONFIG : Config
-        lateinit var KEY: NamespacedKey
     }
 }

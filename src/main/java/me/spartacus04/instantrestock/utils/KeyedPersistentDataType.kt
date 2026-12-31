@@ -1,4 +1,4 @@
-package me.spartacus04.instantrestock.datatype
+package me.spartacus04.instantrestock.utils
 
 import org.bukkit.NamespacedKey
 import org.bukkit.persistence.PersistentDataType
